@@ -509,9 +509,9 @@ input[type='color'] {
   top: 0.5cm;
   left: 0.5cm;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
-  gap: 0.4cm;
+  gap: 0.5cm;
 }
 
 /* Contenedor de tarjetas 7x10 cm */
@@ -533,9 +533,9 @@ input[type='color'] {
   position: relative;
 }
 
-/* Recuadro opcional para el motorizado (15 cm ancho, alto automático según texto) */
+/* Recuadro opcional para el motorizado (12 cm ancho a la derecha, alto automático según texto) */
 .driver-slip {
-  width: 15cm;
+  width: 12cm;
   min-height: 2cm;
   height: auto;
   padding: 0.4cm;
