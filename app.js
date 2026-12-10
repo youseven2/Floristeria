@@ -47,7 +47,7 @@
     color: textColorInput.value,
     mode: 'single', // 'single' | 'double'
     align: 'justify',
-    pageSize: 'A4',
+    pageSize: pageSizeSelect.value || 'letter',
     driverOpen: false,
   };
 
