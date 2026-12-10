@@ -14,6 +14,11 @@
   const btnPaste = document.getElementById('btn-paste');
   const btnClear = document.getElementById('btn-clear');
   const btnSavePdf = document.getElementById('btn-save-pdf');
+  const btnSharePdf = document.getElementById('btn-share-pdf');
+  const shareModal = document.getElementById('share-modal');
+  const btnModalShare = document.getElementById('btn-modal-share');
+  const btnModalPrint = document.getElementById('btn-modal-print');
+  const btnModalCancel = document.getElementById('btn-modal-cancel');
   const btnToggleDriver = document.getElementById('btn-toggle-driver');
   const driverPanel = document.getElementById('driver-panel');
   const driverInput = document.getElementById('driver-input');
@@ -362,9 +367,152 @@
     render();
   });
 
+  function isMobileDevice() {
+    return (
+      window.matchMedia('(max-width: 768px)').matches ||
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    );
+  }
+
+  function openShareModal() {
+    shareModal.hidden = false;
+  }
+
+  function closeShareModal() {
+    shareModal.hidden = true;
+  }
+
+  async function generatePdfFile() {
+    if (typeof window.html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+      throw new Error('Las librerías de PDF aún están cargando. Intenta de nuevo en un segundo.');
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    const host = document.createElement('div');
+    host.style.position = 'fixed';
+    host.style.left = '-99999px';
+    host.style.top = '0';
+    host.style.zIndex = '-1';
+
+    const sheetClone = document.createElement('div');
+    sheetClone.className = `sheet-preview ${state.pageSize === 'letter' ? 'page-letter' : 'page-a4'}`;
+    sheetClone.style.boxShadow = 'none';
+    sheetClone.innerHTML = printArea.innerHTML;
+
+    host.appendChild(sheetClone);
+    document.body.appendChild(host);
+
+    try {
+      const canvas = await window.html2canvas(sheetClone, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        logging: false,
+      });
+
+      const isLetter = state.pageSize === 'letter';
+      const pdfWidthMm = isLetter ? 215.9 : 210;
+      const pdfHeightMm = isLetter ? 279.4 : 297;
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: isLetter ? 'letter' : 'a4',
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      doc.addImage(imgData, 'PNG', 0, 0, pdfWidthMm, pdfHeightMm);
+
+      const blob = doc.output('blob');
+      return new File([blob], 'tarjeta-floristeria.pdf', { type: 'application/pdf' });
+    } finally {
+      host.remove();
+    }
+  }
+
+  async function handleSharePdf(triggerBtn) {
+    render();
+    const originalText = triggerBtn.textContent;
+    triggerBtn.disabled = true;
+    triggerBtn.textContent = 'Generando PDF...';
+
+    try {
+      const pdfFile = await generatePdfFile();
+
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        await navigator.share({
+          title: 'Tarjeta Floristería (7 × 10 cm)',
+          text: 'Tarjeta lista para imprimir en hoja.',
+          files: [pdfFile],
+        });
+      } else if (navigator.share) {
+        // Fallback: descargar el PDF y abrir el selector de compartir con texto
+        const url = URL.createObjectURL(pdfFile);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = pdfFile.name;
+        a.click();
+        URL.revokeObjectURL(url);
+        await navigator.share({
+          title: 'Tarjeta Floristería (7 × 10 cm)',
+          text: messageInput.value || 'Tarjeta Floristería',
+        });
+      } else {
+        // En navegadores sin Web Share API, descargar el PDF directamente
+        const url = URL.createObjectURL(pdfFile);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = pdfFile.name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      closeShareModal();
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        closeShareModal();
+        return;
+      }
+      statusBanner.hidden = false;
+      statusBanner.textContent =
+        err && err.message
+          ? err.message
+          : 'No se pudo compartir el PDF. Puedes usar "Imprimir / Guardar PDF".';
+    } finally {
+      triggerBtn.disabled = false;
+      triggerBtn.textContent = originalText;
+    }
+  }
+
   btnSavePdf.addEventListener('click', () => {
     render();
+    if (isMobileDevice()) {
+      openShareModal();
+    } else {
+      window.print();
+    }
+  });
+
+  if (btnSharePdf) {
+    btnSharePdf.addEventListener('click', () => handleSharePdf(btnSharePdf));
+  }
+
+  btnModalShare.addEventListener('click', () => handleSharePdf(btnModalShare));
+
+  btnModalPrint.addEventListener('click', () => {
+    closeShareModal();
     window.print();
+  });
+
+  btnModalCancel.addEventListener('click', closeShareModal);
+
+  shareModal.addEventListener('click', (e) => {
+    if (e.target === shareModal) {
+      closeShareModal();
+    }
   });
 
   // Desplegable de datos para motorizado

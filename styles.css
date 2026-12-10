@@ -85,6 +85,12 @@ body {
   transform: scale(0.98);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .btn-primary {
   background: var(--accent);
   color: #fff;
@@ -92,6 +98,26 @@ body {
 
 .btn-primary:hover {
   background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent);
+}
+
+.btn-secondary:hover {
+  background: #dce6de;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-alt);
 }
 
 .btn-small {
@@ -593,6 +619,53 @@ input[type='color'] {
   pointer-events: none;
 }
 
+/* Modal de compartir en móvil */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  max-width: 380px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.modal-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 /* Solo impresión */
 .print-only {
   display: none;
@@ -647,8 +720,17 @@ input[type='color'] {
     padding: 12px 14px;
   }
 
+  .topbar-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
   .topbar-actions .btn {
     width: 100%;
+  }
+
+  #btn-share-pdf {
+    display: none;
   }
 
   .editor-panel,
