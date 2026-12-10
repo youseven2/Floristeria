@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjetas Floristería — Editor 7×10 cm</title>
+
+  <!-- Tipografías elegantes para floristería (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior (no se imprime) -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">✿</span>
+      <div>
+        <h1>Editor de Tarjetas para Floristería</h1>
+        <p class="subtitle">Formato exacto 7 × 10 cm · Parte superior izquierda · Listo para PDF</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btn-save-pdf" class="btn btn-primary">
+        Guardar / Imprimir PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace no-print">
+    <!-- Panel izquierdo: Controles y cuadro de texto -->
+    <section class="editor-panel" aria-label="Editor de dedicatoria">
+      <div class="toolbar">
+        <!-- Tipografía -->
+        <div class="control-group control-font">
+          <label for="font-select">Tipografía</label>
+          <select id="font-select">
+            <option value="'Playfair Display', Georgia, serif" data-preview="Playfair Display">
+              Playfair Display (Clásica elegante)
+            </option>
+            <option value="'Cormorant Garamond', Georgia, serif" data-preview="Cormorant Garamond">
+              Cormorant Garamond (Romántica)
+            </option>
+            <option value="'Great Vibes', cursive" data-preview="Great Vibes">
+              Great Vibes (Caligrafía de lujo)
+            </option>
+            <option value="'Dancing Script', cursive" data-preview="Dancing Script">
+              Dancing Script (Manuscrita cálida)
+            </option>
+            <option value="'Alex Brush', cursive" data-preview="Alex Brush">
+              Alex Brush (Caligrafía fina)
+            </option>
+            <option value="'Parisienne', cursive" data-preview="Parisienne">
+              Parisienne (Delicada)
+            </option>
+            <option value="'Sacramento', cursive" data-preview="Sacramento">
+              Sacramento (Manuscrita minimalista)
+            </option>
+            <option value="'Lora', Georgia, serif" data-preview="Lora">
+              Lora (Serifa muy legible)
+            </option>
+            <option value="'Cinzel', Georgia, serif" data-preview="Cinzel">
+              Cinzel (Boutique / Mayúsculas)
+            </option>
+            <option value="'Montserrat', Arial, sans-serif" data-preview="Montserrat">
+              Montserrat (Moderna limpia)
+            </option>
+          </select>
+        </div>
+
+        <!-- Tamaño de letra -->
+        <div class="control-group control-size">
+          <label for="font-size">Tamaño (pt)</label>
+          <div class="size-stepper">
+            <button type="button" id="btn-size-down" class="btn-icon" title="Reducir tamaño">−</button>
+            <input type="number" id="font-size" min="5" max="36" step="0.5" value="10" />
+            <button type="button" id="btn-size-up" class="btn-icon" title="Aumentar tamaño">+</button>
+          </div>
+        </div>
+
+        <!-- Negrilla y Cursiva -->
+        <div class="control-group control-style">
+          <label>Estilo</label>
+          <div class="toggle-buttons">
+            <button type="button" id="btn-bold" class="btn-toggle" aria-pressed="false" title="Negrilla">
+              <strong>N</strong>
+            </button>
+            <button type="button" id="btn-italic" class="btn-toggle" aria-pressed="false" title="Cursiva">
+              <em>K</em>
+            </button>
+          </div>
+        </div>
+
+        <!-- Color -->
+        <div class="control-group control-color">
+          <label for="text-color">Color</label>
+          <div class="color-controls">
+            <input type="color" id="text-color" value="#1f1f1f" title="Elegir color personalizado" />
+            <div class="color-swatches" aria-label="Paleta de colores">
+              <button type="button" class="swatch active" data-color="#1f1f1f" style="background:#1f1f1f" title="Negro clásico"></button>
+              <button type="button" class="swatch" data-color="#4b4b4b" style="background:#4b4b4b" title="Gris carbón"></button>
+              <button type="button" class="swatch" data-color="#4a5d4e" style="background:#4a5d4e" title="Verde salvia"></button>
+              <button type="button" class="swatch" data-color="#2d5a27" style="background:#2d5a27" title="Verde bosque"></button>
+              <button type="button" class="swatch" data-color="#6b2737" style="background:#6b2737" title="Vino / Borgoña"></button>
+              <button type="button" class="swatch" data-color="#a62639" style="background:#a62639" title="Rojo rosa"></button>
+              <button type="button" class="swatch" data-color="#9e5a63" style="background:#9e5a63" title="Rosa antiguo"></button>
+              <button type="button" class="swatch" data-color="#c97a7e" style="background:#c97a7e" title="Rosa pastel"></button>
+              <button type="button" class="swatch" data-color="#8c6d3f" style="background:#8c6d3f" title="Dorado oscuro"></button>
+              <button type="button" class="swatch" data-color="#b8860b" style="background:#b8860b" title="Oro viejo"></button>
+              <button type="button" class="swatch" data-color="#b55d4c" style="background:#b55d4c" title="Terracota"></button>
+              <button type="button" class="swatch" data-color="#6a4c93" style="background:#6a4c93" title="Lavanda intensa"></button>
+              <button type="button" class="swatch" data-color="#4a3b5c" style="background:#4a3b5c" title="Ciruela"></button>
+              <button type="button" class="swatch" data-color="#2c3e50" style="background:#2c3e50" title="Azul marino"></button>
+              <button type="button" class="swatch" data-color="#3b6978" style="background:#3b6978" title="Azul petróleo"></button>
+              <button type="button" class="swatch" data-color="#5c4033" style="background:#5c4033" title="Café cacao"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modo de cuadros y opciones de página -->
+      <div class="layout-bar">
+        <div class="control-group">
+          <label>Diseño para recorte (7 × 10 cm)</label>
+          <div class="mode-selector" role="radiogroup" aria-label="Modo de cuadros">
+            <label class="mode-option">
+              <input type="radio" name="card-mode" value="single" checked />
+              <span>1 cuadro (7 × 10 cm)</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="card-mode" value="double" />
+              <span>2 cuadros: arriba y abajo (texto largo)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="align-select">Alineación</label>
+          <select id="align-select">
+            <option value="justify" selected>Justificado</option>
+            <option value="center">Centrado</option>
+            <option value="left">Izquierda</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="page-size-select">Tamaño de hoja</label>
+          <select id="page-size-select">
+            <option value="A4" selected>A4 (21 × 29.7 cm)</option>
+            <option value="letter">Carta (21.6 × 27.9 cm)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cuadro de texto para escribir o pegar -->
+      <div class="textarea-wrapper">
+        <div class="textarea-header">
+          <label for="message-input">Escribe o pega aquí la dedicatoria</label>
+          <div class="textarea-actions">
+            <button type="button" id="btn-paste" class="btn-small">Pegar</button>
+            <button type="button" id="btn-clear" class="btn-small">Limpiar</button>
+          </div>
+        </div>
+        <textarea
+          id="message-input"
+          rows="8"
+          placeholder="Escribe o pega aquí el mensaje para la tarjeta de flores..."
+        >Con todo mi cariño en este día tan especial. Que estas flores llenen tu hogar de alegría, paz y hermosos momentos.</textarea>
+        <div id="status-banner" class="status-banner" hidden></div>
+      </div>
+
+      <!-- Botón y recuadro desplegable para datos del motorizado -->
+      <div class="driver-section">
+        <button
+          type="button"
+          id="btn-toggle-driver"
+          class="btn-driver-toggle"
+          aria-expanded="false"
+          aria-controls="driver-panel"
+        >
+          <span>+ Datos para motorizado (dirección / contacto)</span>
+          <span class="driver-chevron" aria-hidden="true">▾</span>
+        </button>
+
+        <div id="driver-panel" class="driver-panel" hidden>
+          <div class="textarea-header">
+            <label for="driver-input">Información de entrega (recibe, teléfono, dirección)</label>
+            <div class="textarea-actions">
+              <button type="button" id="btn-paste-driver" class="btn-small">Pegar</button>
+              <button type="button" id="btn-clear-driver" class="btn-small">Limpiar</button>
+            </div>
+          </div>
+          <textarea
+            id="driver-input"
+            rows="4"
+            placeholder="Ej: Recibe: María Pérez&#10;Tel: 0414-0000000&#10;Dirección: Av. Principal, Edif. Sol, Piso 3..."
+          ></textarea>
+          <p class="driver-hint">
+            Si escribes datos aquí, aparecerán en un recuadro aparte junto a la tarjeta para recortar y entregar al motorizado.
+          </p>
+        </div>
+      </div>
+
+      <p class="print-tip">
+        <strong>Consejo al guardar PDF:</strong> En la ventana de impresión elige <em>"Guardar como PDF"</em> y verifica que la escala sea <strong>100% (Predeterminada)</strong> para conservar los <strong>7 × 10 cm</strong> exactos.
+      </p>
+    </section>
+
+    <!-- Panel derecho: Vista previa de la hoja -->
+    <section class="preview-panel" aria-label="Vista previa de la hoja">
+      <div class="preview-header">
+        <h2>Vista previa en hoja (<span id="preview-page-label">A4</span>)</h2>
+        <span class="badge">Esquina superior izquierda · 7 × 10 cm</span>
+      </div>
+      <div class="sheet-viewport">
+        <div id="preview-sheet" class="sheet-preview">
+          <!-- El contenido se sincroniza dinámicamente desde JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Área exclusiva de impresión / PDF (oculta en pantalla, visible al imprimir) -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
