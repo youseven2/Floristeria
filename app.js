@@ -247,17 +247,23 @@
 
     // Vista previa en pantalla
     previewSheet.innerHTML = '';
-    previewSheet.appendChild(buildCardsContainer(parts, true));
+    const previewWrapper = document.createElement('div');
+    previewWrapper.className = 'sheet-content';
+    previewWrapper.appendChild(buildCardsContainer(parts, true));
     if (driverText) {
-      previewSheet.appendChild(buildDriverSlip(driverText));
+      previewWrapper.appendChild(buildDriverSlip(driverText));
     }
+    previewSheet.appendChild(previewWrapper);
 
     // Área de impresión (sin etiquetas)
     printArea.innerHTML = '';
-    printArea.appendChild(buildCardsContainer(parts, false));
+    const printWrapper = document.createElement('div');
+    printWrapper.className = 'sheet-content';
+    printWrapper.appendChild(buildCardsContainer(parts, false));
     if (driverText) {
-      printArea.appendChild(buildDriverSlip(driverText));
+      printWrapper.appendChild(buildDriverSlip(driverText));
     }
+    printArea.appendChild(printWrapper);
 
     updatePreviewScale();
   }

@@ -503,11 +503,19 @@ input[type='color'] {
   height: 27.94cm;
 }
 
-/* Contenedor de tarjetas 7x10 cm en esquina superior izquierda */
-.cards-container {
+/* Contenedor general en esquina superior izquierda */
+.sheet-content {
   position: absolute;
   top: 0.5cm;
   left: 0.5cm;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4cm;
+}
+
+/* Contenedor de tarjetas 7x10 cm */
+.cards-container {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -525,20 +533,16 @@ input[type='color'] {
   position: relative;
 }
 
-/* Recuadro opcional para el motorizado junto a la tarjeta */
+/* Recuadro opcional para el motorizado (15 cm ancho, alto automático según texto) */
 .driver-slip {
-  position: absolute;
-  top: 0.5cm;
-  left: 8cm;
-  width: 7cm;
-  min-height: 3.5cm;
-  max-height: 10cm;
+  width: 15cm;
+  min-height: 2cm;
+  height: auto;
   padding: 0.4cm;
   border: 1pt dashed #9e9e9e;
   background: #ffffff;
   font-family: 'Montserrat', Arial, sans-serif;
   color: #1f1f1f;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.18cm;
