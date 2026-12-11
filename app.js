@@ -188,10 +188,10 @@
         tag.className = 'card-tag';
         tag.textContent =
           parts.length === 1
-            ? '7 × 10 cm'
+            ? '10 × 7 cm'
             : idx === 0
-              ? 'Arriba · 7 × 10 cm'
-              : 'Abajo · 7 × 10 cm';
+              ? 'Arriba · 10 × 7 cm'
+              : 'Abajo · 10 × 7 cm';
         box.appendChild(tag);
       }
 
@@ -238,11 +238,11 @@
     if (overflowSingle) {
       statusBanner.hidden = false;
       statusBanner.textContent =
-        'El texto es largo para 1 solo cuadro de 7 × 10 cm. Selecciona "2 cuadros: arriba y abajo" o reduce el tamaño de letra.';
+        'El texto es largo para 1 solo cuadro de 10 × 7 cm. Selecciona "2 cuadros: arriba y abajo" o reduce el tamaño de letra.';
     } else if (overflowDouble) {
       statusBanner.hidden = false;
       statusBanner.textContent =
-        'El texto supera el espacio de los 2 cuadros de 7 × 10 cm. Reduce un poco el tamaño de letra para que quepa completo.';
+        'El texto supera el espacio de los 2 cuadros de 10 × 7 cm. Reduce un poco el tamaño de letra para que quepa completo.';
     } else {
       statusBanner.hidden = true;
       statusBanner.textContent = '';
@@ -445,7 +445,7 @@
 
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
         await navigator.share({
-          title: 'Tarjeta Floristería (7 × 10 cm)',
+          title: 'Tarjeta Floristería (10 × 7 cm)',
           text: 'Tarjeta lista para imprimir en hoja.',
           files: [pdfFile],
         });
@@ -458,7 +458,7 @@
         a.click();
         URL.revokeObjectURL(url);
         await navigator.share({
-          title: 'Tarjeta Floristería (7 × 10 cm)',
+          title: 'Tarjeta Floristería (10 × 7 cm)',
           text: messageInput.value || 'Tarjeta Floristería',
         });
       } else {
